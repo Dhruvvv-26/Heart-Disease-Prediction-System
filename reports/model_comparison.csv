@@ -1,0 +1,4 @@
+model,threshold,accuracy,precision,recall,f1_score,roc_auc,brier_score,ece,tn,fp,fn,tp
+XGBoost,0.5,0.837,0.8158,0.9118,0.8611,0.9112,0.1193,0.0573,61,21,9,93
+Random Forest,0.5,0.8207,0.8286,0.8529,0.8406,0.9151,0.1242,0.0801,64,18,15,87
+Logistic Regression,0.5,0.8043,0.8113,0.8431,0.8269,0.8929,0.1339,0.0553,62,20,16,86

@@ -1,0 +1,17 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+env/
+.pytest_cache/
+.agents/
+
+# Environment Variables & Local Databases
+.env
+*.db
+*.sqlite3
+
+# Raw Datasets (kept local; CI skips raw-CSV test automatically when absent)
+data/raw/*.csv

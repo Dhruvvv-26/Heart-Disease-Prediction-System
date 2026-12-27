@@ -1,0 +1,1200 @@
+{
+  "schema_version": "3.0",
+  "trained_at_utc": "2026-12-25T18:26:55.263415+00:00",
+  "runtime_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "2.1.4"
+  },
+  "risk_tiers": {
+    "low_upper": 0.3,
+    "moderate_upper": 0.65
+  },
+  "selection_criterion": "Highest out-of-fold CV Recall (with Precision >= 0.70 guard), tie-broken by CV ROC-AUC and F1-Score; Platt Scaling adopted only when it lowers OOF Brier Score.",
+  "feature_columns": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca",
+    "sex",
+    "fbs",
+    "exang",
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "best_model_name": "XGBoost",
+  "test_comparison_at_0.50": [
+    {
+      "model": "XGBoost",
+      "threshold": 0.5,
+      "accuracy": 0.837,
+      "precision": 0.8158,
+      "recall": 0.9118,
+      "f1_score": 0.8611,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 61,
+      "fp": 21,
+      "fn": 9,
+      "tp": 93
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.5,
+      "accuracy": 0.8207,
+      "precision": 0.8286,
+      "recall": 0.8529,
+      "f1_score": 0.8406,
+      "roc_auc": 0.9151,
+      "brier_score": 0.1242,
+      "ece": 0.0801,
+      "tn": 64,
+      "fp": 18,
+      "fn": 15,
+      "tp": 87
+    },
+    {
+      "model": "Logistic Regression",
+      "threshold": 0.5,
+      "accuracy": 0.8043,
+      "precision": 0.8113,
+      "recall": 0.8431,
+      "f1_score": 0.8269,
+      "roc_auc": 0.8929,
+      "brier_score": 0.1339,
+      "ece": 0.0553,
+      "tn": 62,
+      "fp": 20,
+      "fn": 16,
+      "tp": 86
+    }
+  ],
+  "best_model_test_thresholds": [
+    {
+      "threshold": 0.25,
+      "accuracy": 0.7935,
+      "precision": 0.7353,
+      "recall": 0.9804,
+      "f1_score": 0.8403,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 46,
+      "fp": 36,
+      "fn": 2,
+      "tp": 100
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.7989,
+      "precision": 0.7444,
+      "recall": 0.9706,
+      "f1_score": 0.8426,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 48,
+      "fp": 34,
+      "fn": 3,
+      "tp": 99
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.8207,
+      "precision": 0.7717,
+      "recall": 0.9608,
+      "f1_score": 0.8559,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 53,
+      "fp": 29,
+      "fn": 4,
+      "tp": 98
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.8261,
+      "precision": 0.7869,
+      "recall": 0.9412,
+      "f1_score": 0.8571,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 56,
+      "fp": 26,
+      "fn": 6,
+      "tp": 96
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.8261,
+      "precision": 0.7966,
+      "recall": 0.9216,
+      "f1_score": 0.8545,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 58,
+      "fp": 24,
+      "fn": 8,
+      "tp": 94
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.837,
+      "precision": 0.8158,
+      "recall": 0.9118,
+      "f1_score": 0.8611,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 61,
+      "fp": 21,
+      "fn": 9,
+      "tp": 93
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.788,
+      "precision": 0.8539,
+      "recall": 0.7451,
+      "f1_score": 0.7958,
+      "roc_auc": 0.9112,
+      "brier_score": 0.1193,
+      "ece": 0.0573,
+      "tn": 69,
+      "fp": 13,
+      "fn": 26,
+      "tp": 76
+    }
+  ],
+  "tiers": {
+    "full": {
+      "mode": "full",
+      "dataset_label": "UCI Clinical (13 features)",
+      "dataset_file": "heart_disease_uci.csv",
+      "dataset_rows": 920,
+      "train_rows": 736,
+      "test_rows": 184,
+      "positive_rate": 0.5533,
+      "cleaning_report": {},
+      "feature_columns": [
+        "age",
+        "trestbps",
+        "chol",
+        "thalach",
+        "oldpeak",
+        "ca",
+        "sex",
+        "fbs",
+        "exang",
+        "cp",
+        "restecg",
+        "slope",
+        "thal"
+      ],
+      "best_model_name": "XGBoost",
+      "calibrated": false,
+      "calibration_method": "none",
+      "calibration_audit": {
+        "oof_raw_brier": 0.1382,
+        "oof_cal_brier": 0.139,
+        "oof_raw_ece": 0.0439,
+        "oof_cal_ece": 0.034,
+        "test_raw_brier": 0.1193,
+        "test_cal_brier": 0.1222
+      },
+      "final_test_at_0.50": {
+        "threshold": 0.5,
+        "accuracy": 0.837,
+        "precision": 0.8158,
+        "recall": 0.9118,
+        "f1_score": 0.8611,
+        "roc_auc": 0.9112,
+        "brier_score": 0.1193,
+        "ece": 0.0573,
+        "tn": 61,
+        "fp": 21,
+        "fn": 9,
+        "tp": 93
+      },
+      "final_test_at_0.30": {
+        "threshold": 0.3,
+        "accuracy": 0.7989,
+        "precision": 0.7444,
+        "recall": 0.9706,
+        "f1_score": 0.8426,
+        "roc_auc": 0.9112,
+        "brier_score": 0.1193,
+        "ece": 0.0573,
+        "tn": 48,
+        "fp": 34,
+        "fn": 3,
+        "tp": 99
+      },
+      "bootstrap_ci95": {
+        "n_bootstrap": 1000,
+        "recall_at_0.50_ci95": [
+          0.8556,
+          0.9615
+        ],
+        "recall_at_0.30_ci95": [
+          0.9352,
+          1.0
+        ],
+        "roc_auc_ci95": [
+          0.8691,
+          0.9491
+        ],
+        "brier_score_ci95": [
+          0.0937,
+          0.1472
+        ]
+      },
+      "subgroup_audit_at_0.50": [
+        {
+          "dimension": "Sex",
+          "group": "Female",
+          "n": 35,
+          "positive_rate": 0.2286,
+          "recall": 0.875,
+          "precision": 0.7778,
+          "roc_auc": 0.9213,
+          "fn": 1,
+          "fp": 2
+        },
+        {
+          "dimension": "Sex",
+          "group": "Male",
+          "n": 149,
+          "positive_rate": 0.6309,
+          "recall": 0.9149,
+          "precision": 0.819,
+          "roc_auc": 0.8896,
+          "fn": 8,
+          "fp": 19
+        },
+        {
+          "dimension": "Age",
+          "group": "< 50 yrs",
+          "n": 58,
+          "positive_rate": 0.4483,
+          "recall": 0.8846,
+          "precision": 0.9583,
+          "roc_auc": 0.9784,
+          "fn": 3,
+          "fp": 1
+        },
+        {
+          "dimension": "Age",
+          "group": "50\u201359 yrs",
+          "n": 74,
+          "positive_rate": 0.5135,
+          "recall": 0.8684,
+          "precision": 0.7333,
+          "roc_auc": 0.8999,
+          "fn": 5,
+          "fp": 12
+        },
+        {
+          "dimension": "Age",
+          "group": "60+ yrs",
+          "n": 52,
+          "positive_rate": 0.7308,
+          "recall": 0.9737,
+          "precision": 0.8222,
+          "roc_auc": 0.8346,
+          "fn": 1,
+          "fp": 8
+        }
+      ],
+      "cv_summary": {
+        "Logistic Regression": {
+          "best_params": {
+            "classifier__alpha": 10.0,
+            "classifier__class_weight": null
+          },
+          "cv_roc_auc_mean": 0.8813,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.8043,
+            "precision": 0.8153,
+            "recall": 0.8354,
+            "f1_score": 0.8252,
+            "roc_auc": 0.8778,
+            "brier_score": 0.1393,
+            "ece": 0.0524,
+            "tn": 252,
+            "fp": 77,
+            "fn": 67,
+            "tp": 340
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.7772,
+            "precision": 0.7306,
+            "recall": 0.9459,
+            "f1_score": 0.8244,
+            "roc_auc": 0.8778,
+            "brier_score": 0.1393,
+            "ece": 0.0524,
+            "tn": 187,
+            "fp": 142,
+            "fn": 22,
+            "tp": 385
+          }
+        },
+        "Random Forest": {
+          "best_params": {
+            "classifier__class_weight": "balanced",
+            "classifier__max_depth": 6,
+            "classifier__min_samples_leaf": 2,
+            "classifier__n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.8823,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.8098,
+            "precision": 0.8201,
+            "recall": 0.8403,
+            "f1_score": 0.8301,
+            "roc_auc": 0.8781,
+            "brier_score": 0.142,
+            "ece": 0.0775,
+            "tn": 254,
+            "fp": 75,
+            "fn": 65,
+            "tp": 342
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.7799,
+            "precision": 0.729,
+            "recall": 0.9582,
+            "f1_score": 0.828,
+            "roc_auc": 0.8781,
+            "brier_score": 0.142,
+            "ece": 0.0775,
+            "tn": 184,
+            "fp": 145,
+            "fn": 17,
+            "tp": 390
+          }
+        },
+        "XGBoost": {
+          "best_params": {
+            "classifier__learning_rate": 0.03,
+            "classifier__max_depth": 3,
+            "classifier__n_estimators": 200,
+            "classifier__scale_pos_weight": 1.0,
+            "classifier__subsample": 0.8
+          },
+          "cv_roc_auc_mean": 0.8756,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.8084,
+            "precision": 0.8152,
+            "recall": 0.8452,
+            "f1_score": 0.8299,
+            "roc_auc": 0.8726,
+            "brier_score": 0.1382,
+            "ece": 0.0439,
+            "tn": 251,
+            "fp": 78,
+            "fn": 63,
+            "tp": 344
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.788,
+            "precision": 0.7446,
+            "recall": 0.9386,
+            "f1_score": 0.8304,
+            "roc_auc": 0.8726,
+            "brier_score": 0.1382,
+            "ece": 0.0439,
+            "tn": 198,
+            "fp": 131,
+            "fn": 25,
+            "tp": 382
+          }
+        }
+      },
+      "test_comparison_at_0.50": [
+        {
+          "model": "XGBoost",
+          "threshold": 0.5,
+          "accuracy": 0.837,
+          "precision": 0.8158,
+          "recall": 0.9118,
+          "f1_score": 0.8611,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 61,
+          "fp": 21,
+          "fn": 9,
+          "tp": 93
+        },
+        {
+          "model": "Random Forest",
+          "threshold": 0.5,
+          "accuracy": 0.8207,
+          "precision": 0.8286,
+          "recall": 0.8529,
+          "f1_score": 0.8406,
+          "roc_auc": 0.9151,
+          "brier_score": 0.1242,
+          "ece": 0.0801,
+          "tn": 64,
+          "fp": 18,
+          "fn": 15,
+          "tp": 87
+        },
+        {
+          "model": "Logistic Regression",
+          "threshold": 0.5,
+          "accuracy": 0.8043,
+          "precision": 0.8113,
+          "recall": 0.8431,
+          "f1_score": 0.8269,
+          "roc_auc": 0.8929,
+          "brier_score": 0.1339,
+          "ece": 0.0553,
+          "tn": 62,
+          "fp": 20,
+          "fn": 16,
+          "tp": 86
+        }
+      ],
+      "best_model_test_thresholds": [
+        {
+          "threshold": 0.25,
+          "accuracy": 0.7935,
+          "precision": 0.7353,
+          "recall": 0.9804,
+          "f1_score": 0.8403,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 46,
+          "fp": 36,
+          "fn": 2,
+          "tp": 100
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.7989,
+          "precision": 0.7444,
+          "recall": 0.9706,
+          "f1_score": 0.8426,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 48,
+          "fp": 34,
+          "fn": 3,
+          "tp": 99
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.8207,
+          "precision": 0.7717,
+          "recall": 0.9608,
+          "f1_score": 0.8559,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 53,
+          "fp": 29,
+          "fn": 4,
+          "tp": 98
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.8261,
+          "precision": 0.7869,
+          "recall": 0.9412,
+          "f1_score": 0.8571,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 56,
+          "fp": 26,
+          "fn": 6,
+          "tp": 96
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.8261,
+          "precision": 0.7966,
+          "recall": 0.9216,
+          "f1_score": 0.8545,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 58,
+          "fp": 24,
+          "fn": 8,
+          "tp": 94
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.837,
+          "precision": 0.8158,
+          "recall": 0.9118,
+          "f1_score": 0.8611,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 61,
+          "fp": 21,
+          "fn": 9,
+          "tp": 93
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.788,
+          "precision": 0.8539,
+          "recall": 0.7451,
+          "f1_score": 0.7958,
+          "roc_auc": 0.9112,
+          "brier_score": 0.1193,
+          "ece": 0.0573,
+          "tn": 69,
+          "fp": 13,
+          "fn": 26,
+          "tp": 76
+        }
+      ],
+      "training_stats": {
+        "numeric": {
+          "age": {
+            "min": 28.0,
+            "p01": 32.0,
+            "p05": 38.0,
+            "median": 54.0,
+            "mean": 53.59,
+            "std": 9.37,
+            "p95": 68.0,
+            "p99": 74.0,
+            "max": 77.0
+          },
+          "trestbps": {
+            "min": 80.0,
+            "p01": 97.7,
+            "p05": 108.0,
+            "median": 130.0,
+            "mean": 132.23,
+            "std": 18.54,
+            "p95": 163.0,
+            "p99": 185.75,
+            "max": 200.0
+          },
+          "chol": {
+            "min": 85.0,
+            "p01": 130.52,
+            "p05": 166.0,
+            "median": 239.0,
+            "mean": 246.59,
+            "std": 60.57,
+            "p95": 340.0,
+            "p99": 459.92,
+            "max": 603.0
+          },
+          "thalach": {
+            "min": 63.0,
+            "p01": 76.4,
+            "p05": 94.0,
+            "median": 140.0,
+            "mean": 137.64,
+            "std": 26.04,
+            "p95": 178.6,
+            "p99": 188.0,
+            "max": 202.0
+          },
+          "oldpeak": {
+            "min": -2.6,
+            "p01": -0.72,
+            "p05": 0.0,
+            "median": 0.5,
+            "mean": 0.88,
+            "std": 1.09,
+            "p95": 3.0,
+            "p99": 4.0,
+            "max": 6.2
+          },
+          "ca": {
+            "min": 0.0,
+            "p01": 0.0,
+            "p05": 0.0,
+            "median": 0.0,
+            "mean": 0.65,
+            "std": 0.92,
+            "p95": 3.0,
+            "p99": 3.0,
+            "max": 3.0
+          }
+        },
+        "categorical_modes": {
+          "sex": 1,
+          "fbs": 0,
+          "exang": 0,
+          "cp": 3,
+          "restecg": 0,
+          "slope": 1,
+          "thal": 1
+        },
+        "missing_rates": {
+          "age": 0.0,
+          "trestbps": 0.0679,
+          "chol": 0.216,
+          "thalach": 0.0639,
+          "oldpeak": 0.0707,
+          "ca": 0.659,
+          "sex": 0.0,
+          "fbs": 0.0924,
+          "exang": 0.0639,
+          "cp": 0.0,
+          "restecg": 0.0,
+          "slope": 0.3274,
+          "thal": 0.5177
+        }
+      }
+    },
+    "basic": {
+      "mode": "basic",
+      "dataset_label": "Cardiovascular 70k (11 inputs + BMI/PP)",
+      "dataset_file": "cardio_train.csv",
+      "dataset_rows": 68568,
+      "train_rows": 54854,
+      "test_rows": 13714,
+      "positive_rate": 0.4948,
+      "cleaning_report": {
+        "raw_rows": 70000,
+        "dropped_duplicates": 24,
+        "dropped_invalid_bp": 1330,
+        "dropped_invalid_anthropometrics": 78,
+        "clean_rows": 68568,
+        "retention_rate": 0.9795
+      },
+      "feature_columns": [
+        "age",
+        "sex",
+        "height",
+        "weight",
+        "ap_hi",
+        "ap_lo",
+        "cholesterol",
+        "gluc",
+        "smoke",
+        "alco",
+        "active"
+      ],
+      "best_model_name": "XGBoost",
+      "calibrated": true,
+      "calibration_method": "sigmoid (Platt Scaling, 5-fold CV)",
+      "calibration_audit": {
+        "oof_raw_brier": 0.1809,
+        "oof_cal_brier": 0.1808,
+        "oof_raw_ece": 0.0054,
+        "oof_cal_ece": 0.0038,
+        "test_raw_brier": 0.1787,
+        "test_cal_brier": 0.1785
+      },
+      "final_test_at_0.50": {
+        "threshold": 0.5,
+        "accuracy": 0.7415,
+        "precision": 0.7575,
+        "recall": 0.7025,
+        "f1_score": 0.729,
+        "roc_auc": 0.8056,
+        "brier_score": 0.1785,
+        "ece": 0.0102,
+        "tn": 5402,
+        "fp": 1526,
+        "fn": 2019,
+        "tp": 4767
+      },
+      "final_test_at_0.30": {
+        "threshold": 0.3,
+        "accuracy": 0.6812,
+        "precision": 0.6265,
+        "recall": 0.8808,
+        "f1_score": 0.7322,
+        "roc_auc": 0.8056,
+        "brier_score": 0.1785,
+        "ece": 0.0102,
+        "tn": 3365,
+        "fp": 3563,
+        "fn": 809,
+        "tp": 5977
+      },
+      "bootstrap_ci95": {
+        "n_bootstrap": 300,
+        "recall_at_0.50_ci95": [
+          0.6921,
+          0.7146
+        ],
+        "recall_at_0.30_ci95": [
+          0.8735,
+          0.8889
+        ],
+        "roc_auc_ci95": [
+          0.7992,
+          0.8132
+        ],
+        "brier_score_ci95": [
+          0.175,
+          0.1816
+        ]
+      },
+      "subgroup_audit_at_0.50": [
+        {
+          "dimension": "Sex",
+          "group": "Female",
+          "n": 8863,
+          "positive_rate": 0.492,
+          "recall": 0.7086,
+          "precision": 0.7564,
+          "roc_auc": 0.8079,
+          "fn": 1271,
+          "fp": 995
+        },
+        {
+          "dimension": "Sex",
+          "group": "Male",
+          "n": 4851,
+          "positive_rate": 0.4999,
+          "recall": 0.6915,
+          "precision": 0.7595,
+          "roc_auc": 0.8015,
+          "fn": 748,
+          "fp": 531
+        },
+        {
+          "dimension": "Age",
+          "group": "< 50 yrs",
+          "n": 4310,
+          "positive_rate": 0.3654,
+          "recall": 0.5829,
+          "precision": 0.799,
+          "roc_auc": 0.8268,
+          "fn": 657,
+          "fp": 231
+        },
+        {
+          "dimension": "Age",
+          "group": "50\u201359 yrs",
+          "n": 6986,
+          "positive_rate": 0.5113,
+          "recall": 0.6727,
+          "precision": 0.7507,
+          "roc_auc": 0.775,
+          "fn": 1169,
+          "fp": 798
+        },
+        {
+          "dimension": "Age",
+          "group": "60+ yrs",
+          "n": 2418,
+          "positive_rate": 0.6778,
+          "recall": 0.8822,
+          "precision": 0.7442,
+          "roc_auc": 0.7271,
+          "fn": 193,
+          "fp": 497
+        }
+      ],
+      "cv_summary": {
+        "Logistic Regression": {
+          "best_params": {
+            "classifier__alpha": 5.0,
+            "classifier__class_weight": null
+          },
+          "cv_roc_auc_mean": 0.7902,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.7264,
+            "precision": 0.753,
+            "recall": 0.6653,
+            "f1_score": 0.7064,
+            "roc_auc": 0.7902,
+            "brier_score": 0.1875,
+            "ece": 0.0333,
+            "tn": 21788,
+            "fp": 5924,
+            "fn": 9084,
+            "tp": 18058
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.6476,
+            "precision": 0.5942,
+            "recall": 0.908,
+            "f1_score": 0.7183,
+            "roc_auc": 0.7902,
+            "brier_score": 0.1875,
+            "ece": 0.0333,
+            "tn": 10881,
+            "fp": 16831,
+            "fn": 2497,
+            "tp": 24645
+          }
+        },
+        "Random Forest": {
+          "best_params": {
+            "classifier__class_weight": null,
+            "classifier__max_depth": 12,
+            "classifier__min_samples_leaf": 15,
+            "classifier__n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.7994,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.7318,
+            "precision": 0.7544,
+            "recall": 0.6791,
+            "f1_score": 0.7148,
+            "roc_auc": 0.7993,
+            "brier_score": 0.1815,
+            "ece": 0.0083,
+            "tn": 21713,
+            "fp": 5999,
+            "fn": 8711,
+            "tp": 18431
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.6819,
+            "precision": 0.6279,
+            "recall": 0.8766,
+            "f1_score": 0.7317,
+            "roc_auc": 0.7993,
+            "brier_score": 0.1815,
+            "ece": 0.0083,
+            "tn": 13611,
+            "fp": 14101,
+            "fn": 3348,
+            "tp": 23794
+          }
+        },
+        "XGBoost": {
+          "best_params": {
+            "classifier__learning_rate": 0.05,
+            "classifier__max_depth": 5,
+            "classifier__n_estimators": 150,
+            "classifier__scale_pos_weight": 1.021,
+            "classifier__subsample": 0.8
+          },
+          "cv_roc_auc_mean": 0.8004,
+          "oof_at_0.50": {
+            "threshold": 0.5,
+            "accuracy": 0.7331,
+            "precision": 0.7491,
+            "recall": 0.6928,
+            "f1_score": 0.7198,
+            "roc_auc": 0.8003,
+            "brier_score": 0.1809,
+            "ece": 0.0054,
+            "tn": 21413,
+            "fp": 6299,
+            "fn": 8339,
+            "tp": 18803
+          },
+          "oof_at_screening_threshold": {
+            "threshold": 0.3,
+            "accuracy": 0.6798,
+            "precision": 0.6251,
+            "recall": 0.8818,
+            "f1_score": 0.7316,
+            "roc_auc": 0.8003,
+            "brier_score": 0.1809,
+            "ece": 0.0054,
+            "tn": 13355,
+            "fp": 14357,
+            "fn": 3207,
+            "tp": 23935
+          }
+        }
+      },
+      "test_comparison_at_0.50": [
+        {
+          "model": "XGBoost",
+          "threshold": 0.5,
+          "accuracy": 0.7407,
+          "precision": 0.7539,
+          "recall": 0.7067,
+          "f1_score": 0.7295,
+          "roc_auc": 0.8055,
+          "brier_score": 0.1787,
+          "ece": 0.0083,
+          "tn": 5362,
+          "fp": 1566,
+          "fn": 1990,
+          "tp": 4796
+        },
+        {
+          "model": "Random Forest",
+          "threshold": 0.5,
+          "accuracy": 0.7397,
+          "precision": 0.759,
+          "recall": 0.6944,
+          "f1_score": 0.7253,
+          "roc_auc": 0.8029,
+          "brier_score": 0.1797,
+          "ece": 0.0139,
+          "tn": 5432,
+          "fp": 1496,
+          "fn": 2074,
+          "tp": 4712
+        },
+        {
+          "model": "Logistic Regression",
+          "threshold": 0.5,
+          "accuracy": 0.7301,
+          "precision": 0.7523,
+          "recall": 0.6776,
+          "f1_score": 0.713,
+          "roc_auc": 0.7953,
+          "brier_score": 0.1851,
+          "ece": 0.0307,
+          "tn": 5414,
+          "fp": 1514,
+          "fn": 2188,
+          "tp": 4598
+        }
+      ],
+      "best_model_test_thresholds": [
+        {
+          "threshold": 0.25,
+          "accuracy": 0.6433,
+          "precision": 0.589,
+          "recall": 0.924,
+          "f1_score": 0.7194,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 2552,
+          "fp": 4376,
+          "fn": 516,
+          "tp": 6270
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.6812,
+          "precision": 0.6265,
+          "recall": 0.8808,
+          "f1_score": 0.7322,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 3365,
+          "fp": 3563,
+          "fn": 809,
+          "tp": 5977
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.7037,
+          "precision": 0.6567,
+          "recall": 0.841,
+          "f1_score": 0.7375,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 3944,
+          "fp": 2984,
+          "fn": 1079,
+          "tp": 5707
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.7285,
+          "precision": 0.6994,
+          "recall": 0.7916,
+          "f1_score": 0.7427,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 4619,
+          "fp": 2309,
+          "fn": 1414,
+          "tp": 5372
+        },
+        {
+          "threshold": 0.45,
+          "accuracy": 0.7378,
+          "precision": 0.7285,
+          "recall": 0.7493,
+          "f1_score": 0.7388,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 5033,
+          "fp": 1895,
+          "fn": 1701,
+          "tp": 5085
+        },
+        {
+          "threshold": 0.5,
+          "accuracy": 0.7415,
+          "precision": 0.7575,
+          "recall": 0.7025,
+          "f1_score": 0.729,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 5402,
+          "fp": 1526,
+          "fn": 2019,
+          "tp": 4767
+        },
+        {
+          "threshold": 0.65,
+          "accuracy": 0.7242,
+          "precision": 0.823,
+          "recall": 0.564,
+          "f1_score": 0.6693,
+          "roc_auc": 0.8056,
+          "brier_score": 0.1785,
+          "ece": 0.0102,
+          "tn": 6105,
+          "fp": 823,
+          "fn": 2959,
+          "tp": 3827
+        }
+      ],
+      "training_stats": {
+        "numeric": {
+          "age": {
+            "min": 29.56,
+            "p01": 39.6,
+            "p05": 41.26,
+            "median": 53.94,
+            "mean": 53.31,
+            "std": 6.75,
+            "p95": 63.66,
+            "p99": 64.31,
+            "max": 64.89
+          },
+          "height": {
+            "min": 120.0,
+            "p01": 147.0,
+            "p05": 152.0,
+            "median": 165.0,
+            "mean": 164.43,
+            "std": 7.9,
+            "p95": 178.0,
+            "p99": 184.0,
+            "max": 207.0
+          },
+          "weight": {
+            "min": 35.0,
+            "p01": 48.0,
+            "p05": 55.0,
+            "median": 72.0,
+            "mean": 74.09,
+            "std": 14.26,
+            "p95": 100.0,
+            "p99": 117.0,
+            "max": 200.0
+          },
+          "ap_hi": {
+            "min": 70.0,
+            "p01": 90.0,
+            "p05": 100.0,
+            "median": 120.0,
+            "mean": 126.66,
+            "std": 16.74,
+            "p95": 160.0,
+            "p99": 180.0,
+            "max": 240.0
+          },
+          "ap_lo": {
+            "min": 40.0,
+            "p01": 60.0,
+            "p05": 70.0,
+            "median": 80.0,
+            "mean": 81.29,
+            "std": 9.46,
+            "p95": 100.0,
+            "p99": 101.0,
+            "max": 180.0
+          },
+          "bmi": {
+            "min": 12.25,
+            "p01": 18.67,
+            "p05": 20.94,
+            "median": 26.3,
+            "mean": 27.44,
+            "std": 5.22,
+            "p95": 37.21,
+            "p99": 44.06,
+            "max": 62.89
+          },
+          "pulse_pressure": {
+            "min": 10.0,
+            "p01": 20.0,
+            "p05": 30.0,
+            "median": 40.0,
+            "mean": 45.37,
+            "std": 11.69,
+            "p95": 70.0,
+            "p99": 80.0,
+            "max": 135.0
+          },
+          "cholesterol": {
+            "min": 1.0,
+            "p01": 1.0,
+            "p05": 1.0,
+            "median": 1.0,
+            "mean": 1.36,
+            "std": 0.68,
+            "p95": 3.0,
+            "p99": 3.0,
+            "max": 3.0
+          },
+          "gluc": {
+            "min": 1.0,
+            "p01": 1.0,
+            "p05": 1.0,
+            "median": 1.0,
+            "mean": 1.23,
+            "std": 0.57,
+            "p95": 3.0,
+            "p99": 3.0,
+            "max": 3.0
+          }
+        },
+        "categorical_modes": {
+          "sex": 0,
+          "smoke": 0,
+          "alco": 0,
+          "active": 1
+        },
+        "missing_rates": {
+          "age": 0.0,
+          "sex": 0.0,
+          "height": 0.0,
+          "weight": 0.0,
+          "ap_hi": 0.0,
+          "ap_lo": 0.0,
+          "cholesterol": 0.0,
+          "gluc": 0.0,
+          "smoke": 0.0,
+          "alco": 0.0,
+          "active": 0.0
+        }
+      }
+    }
+  }
+}
